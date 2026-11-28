@@ -2,224 +2,579 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Pal — Votre réseau social. Partagez, discutez et découvrez Pal AI.">
-<title>Pal — Votre réseau, votre univers</title>
+<meta name="description" content="Pal est un réseau social qui réunit vos amis, vos messages, vos stories et votre assistant Pal AI.">
+<title>Pal — Votre réseau. Votre univers.</title>
+
 <style>
 :root {
-  --blue:#087BFF;
-  --black:#000;
-  --card:#0D1015;
-  --muted:#8C929D;
-  --white:#fff;
+  --blue: #087BFF;
+  --black: #000;
+  --card: #0D1015;
+  --muted: #8C929D;
+  --white: #fff;
 }
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background:var(--black);
-  color:var(--white);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  line-height:1.6;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 100px;
 }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+/* HEADER */
+
 header {
-  padding:18px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #171A20;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(0,0,0,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #191919;
 }
-.brand { display:flex; align-items:center; gap:10px; }
-.brand span { font-size:25px; font-weight:850; letter-spacing:-1px; }
-.brand strong { color:var(--blue); }
-.github { color:var(--muted); text-decoration:none; font-size:14px; }
-.github:hover { color:white; }
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand strong {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 15px 23px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #0068df;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
 .hero {
-  min-height:680px;
-  padding:85px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
+  padding: 110px 0 100px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(8,123,255,.19), transparent 60%);
 }
-.hero:before {
-  content:"";
-  position:absolute;
-  width:480px;
-  height:480px;
-  border-radius:50%;
-  background:var(--blue);
-  opacity:.13;
-  filter:blur(130px);
-  top:-190px;
-  left:50%;
-  transform:translateX(-50%);
-}
-.hero-content { max-width:760px; position:relative; }
+
 .badge {
-  display:inline-block;
-  border:1px solid rgba(8,123,255,.4);
-  background:rgba(8,123,255,.1);
-  color:#68AEFF;
-  border-radius:30px;
-  padding:6px 15px;
-  font-size:12px;
-  font-weight:750;
-  letter-spacing:1px;
-  margin-bottom:22px;
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid rgba(8,123,255,.4);
+  background: rgba(8,123,255,.1);
+  color: #69adff;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
 }
-h1 {
-  font-size:clamp(43px,8vw,76px);
-  line-height:1.08;
-  letter-spacing:-3px;
-  font-weight:850;
-  margin-bottom:22px;
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  max-width: 850px;
+  margin: 0 auto 23px;
 }
-h1 span { color:var(--blue); }
-.subtitle {
-  color:var(--muted);
-  font-size:18px;
-  max-width:590px;
-  margin:0 auto 34px;
+
+.hero h1 span {
+  color: var(--blue);
 }
-.download {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:11px;
-  background:var(--blue);
-  color:white;
-  text-decoration:none;
-  font-size:16px;
-  font-weight:750;
-  padding:16px 29px;
-  border-radius:13px;
-  box-shadow:0 8px 35px rgba(8,123,255,.25);
-  transition:.2s;
+
+.hero p {
+  max-width: 620px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
 }
-.download:hover { transform:translateY(-3px); background:#1685FF; }
-.download svg { width:21px; height:21px; }
-.version { color:var(--muted); font-size:12px; margin-top:15px; }
-.section { padding:75px 7%; }
-.section-title { text-align:center; margin-bottom:42px; }
-.section-title h2 { font-size:34px; letter-spacing:-1px; }
-.section-title p { color:var(--muted); margin-top:8px; }
+
+.hero-actions {
+  margin-top: 32px;
+}
+
+.version {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 17px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: clamp(29px, 5vw, 43px);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: var(--muted);
+  max-width: 620px;
+  margin: auto;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: var(--card);
+  border: 1px solid #20242b;
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.about-box p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+/* FEATURES */
+
 .features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-  max-width:1050px;
-  margin:auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
+
 .feature {
-  background:var(--card);
-  border:1px solid #1A1E26;
-  border-radius:17px;
-  padding:25px;
-  transition:.2s;
+  background: var(--card);
+  border: 1px solid #20242b;
+  padding: 27px;
+  border-radius: 18px;
+  transition: .2s;
 }
-.feature:hover { border-color:rgba(8,123,255,.55); transform:translateY(-3px); }
-.icon {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:rgba(8,123,255,.13);
-  color:#58A6FF;
-  font-size:21px;
-  margin-bottom:17px;
+
+.feature:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
 }
-.feature h3 { font-size:17px; margin-bottom:7px; }
-.feature p { color:var(--muted); font-size:14px; }
-.bottom {
-  margin:30px 7% 65px;
-  padding:45px 20px;
-  text-align:center;
-  background:linear-gradient(135deg,#0D1015,#08182B);
-  border:1px solid #1A2637;
-  border-radius:22px;
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 15px;
 }
-.bottom h2 { font-size:29px; margin-bottom:10px; }
-.bottom p { color:var(--muted); margin-bottom:25px; }
+
+.feature h3 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ORIGIN */
+
+.origin-box {
+  background: linear-gradient(135deg, #071b33, #0D1015);
+  border: 1px solid #18395d;
+  border-radius: 22px;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.origin-label {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.origin-name {
+  font-size: clamp(35px, 7vw, 55px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.origin-flags {
+  font-size: 35px;
+  letter-spacing: 8px;
+}
+
+.origin-box p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+/* CREATOR */
+
+.creator {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 40px 25px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid #20242b;
+}
+
+.creator-tag {
+  color: #69adff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.creator h2 {
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.creator p {
+  color: var(--muted);
+}
+
+/* FINAL CTA */
+
+.final-cta {
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(8,123,255,.17), transparent 70%);
+}
+
+.final-cta h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 15px;
+}
+
+.final-cta p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
 footer {
-  border-top:1px solid #171A20;
-  padding:25px 7%;
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  color:var(--muted);
-  font-size:13px;
+  border-top: 1px solid #202020;
+  padding: 30px 0 35px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
 }
-footer a { color:var(--muted); text-decoration:none; }
-footer a:hover { color:white; }
-@media(max-width:700px) {
-  header { padding:16px 5%; }
-  .hero { min-height:610px; padding:65px 22px; }
-  h1 { letter-spacing:-2px; }
-  .subtitle { font-size:16px; }
-  .section { padding:55px 5%; }
-  .features { grid-template-columns:1fr; }
-  .feature { padding:22px; }
-  footer { flex-direction:column; align-items:center; text-align:center; }
+
+footer strong {
+  color: var(--blue);
+}
+
+/* FIXED DOWNLOAD BAR */
+
+.download-bar {
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(8,10,14,.96);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid #252b34;
+  padding: 13px 5%;
+}
+
+.download-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.download-info strong {
+  display: block;
+  font-size: 15px;
+}
+
+.download-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.download-bar .button {
+  padding: 12px 19px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+@media (max-width: 750px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav {
+    height: 62px;
+  }
+
+  .hero {
+    padding: 85px 0 75px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-box {
+    padding: 25px 20px;
+  }
+
+  .download-info span {
+    font-size: 10px;
+  }
+
+  .download-bar {
+    padding: 11px 4%;
+  }
+
+  .download-bar .button {
+    padding: 12px 13px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="brand">
-    <span><strong>P</strong>al</span>
+  <div class="container nav">
+    <a href="#" class="brand"><strong>P</strong>al</a>
+
+    <nav class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#origin">Origine</a>
+      <a href="#creator">Créateur</a>
+    </nav>
+
+    <a class="button" href="#download">Télécharger</a>
   </div>
-  <a class="github" href="https://github.com/zenofirminx-pixel/Pal-apk" target="_blank" rel="noopener">GitHub ↗</a>
 </header>
 
 <main>
+
   <section class="hero">
-    <div class="hero-content">
-      <div><span class="badge">DÉCOUVREZ PAL</span></div>
+    <div class="container">
+      <div class="badge">Un nouveau réseau social</div>
+
       <h1>Votre réseau.<br><span>Votre univers.</span></h1>
-      <p class="subtitle">
+
+      <p>
         Découvrez Pal, un espace pour partager vos moments,
-        discuter avec vos amis et profiter de votre assistant Pal AI.
+        discuter avec vos amis, découvrir de nouvelles personnes
+        et profiter d'un assistant intelligent intégré.
       </p>
-      <a class="download" href="https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <path d="m7 10 5 5 5-5M12 15V3"/>
-        </svg>
-        Télécharger Pal
+
+      <div class="hero-actions">
+        <a class="button" href="https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk">
+          ↓ Télécharger Pal pour Android
+        </a>
+      </div>
+
+      <div class="version">Android · Version 1.0 · APK</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>Bienvenue sur Pal</h2>
+        <p>Plus qu'une application, un espace pour rester connecté.</p>
+      </div>
+
+      <div class="about-box">
+        <h3>Qu'est-ce que Pal ?</h3>
+        <p>
+          Pal est un réseau social conçu pour rapprocher les personnes.
+          Publiez vos pensées, partagez vos photos, échangez avec vos amis
+          et retrouvez vos activités dans un seul espace.
+        </p>
+        <p>
+          Avec Pal AI, votre réseau intègre également un assistant
+          intelligent pour vous accompagner dans vos échanges.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Découvrez Pal</h2>
+        <p>Tout ce dont vous avez besoin pour vivre votre réseau social.</p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-icon">🏠</div>
+          <h3>Accueil</h3>
+          <p>Retrouvez les publications et les actualités de votre réseau.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">📸</div>
+          <h3>Stories</h3>
+          <p>Partagez vos moments en images avec votre communauté.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">💬</div>
+          <h3>Messages</h3>
+          <p>Échangez avec vos amis dans un espace de discussion.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">✨</div>
+          <h3>Pal AI</h3>
+          <p>Profitez d'un assistant intelligent directement intégré à Pal.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>Suivez les interactions et les nouveautés de votre compte.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">🔎</div>
+          <h3>Recherche</h3>
+          <p>Découvrez des personnes et développez votre réseau.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="container">
+      <div class="origin-box">
+        <div class="origin-label">Origine du projet</div>
+        <div class="origin-name">DRC-USA</div>
+        <div class="origin-flags">🇨🇩 🇺🇸</div>
+        <p>Une vision qui dépasse les frontières.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="creator">
+    <div class="container">
+      <div class="creator">
+        <div class="creator-tag">À l'origine de Pal</div>
+        <h2>Firmin</h2>
+        <p>
+          Créateur de Pal.<br>
+          Une idée, une vision et l'ambition de construire
+          un espace social connecté.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="download">
+    <div class="container">
+      <h2>Rejoignez l'univers Pal.</h2>
+      <p>Découvrez votre nouveau réseau social sur Android.</p>
+      <a class="button" href="https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk">
+        ↓ Télécharger l'application
       </a>
-      <p class="version">Android · Version 1.0 · APK</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-title">
-      <h2>Tout commence avec Pal.</h2>
-      <p>Les fonctionnalités qui rapprochent votre communauté.</p>
-    </div>
-    <div class="features">
-      <article class="feature"><div class="icon">⌂</div><h3>Accueil</h3><p>Retrouvez les publications et les moments partagés par votre communauté.</p></article>
-      <article class="feature"><div class="icon">◉</div><h3>Stories</h3><p>Partagez vos instants et découvrez ceux de vos amis.</p></article>
-      <article class="feature"><div class="icon">✉</div><h3>Messages</h3><p>Échangez avec vos amis dans vos conversations.</p></article>
-      <article class="feature"><div class="icon">✦</div><h3>Pal AI</h3><p>Découvrez votre assistant intelligent directement dans Pal.</p></article>
-      <article class="feature"><div class="icon">♧</div><h3>Notifications</h3><p>Restez informé des interactions et de votre activité.</p></article>
-      <article class="feature"><div class="icon">⌕</div><h3>Recherche</h3><p>Découvrez des utilisateurs et développez votre réseau.</p></article>
-    </div>
-  </section>
-
-  <section class="bottom">
-    <h2>Prêt à découvrir Pal ?</h2>
-    <p>Installez la première version et entrez dans votre réseau.</p>
-    <a class="download" href="https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk">Télécharger l'application</a>
-  </section>
 </main>
 
 <footer>
-  <span>© 2026 Pal. Tous droits réservés.</span>
-  <a href="https://github.com/zenofirminx-pixel/Pal-apk/releases/tag/v1.0" target="_blank" rel="noopener">Pal sur GitHub</a>
+  <div class="container">
+    <p><strong>Pal</strong> · DRC-USA 🇨🇩 🇺🇸</p>
+    <p>Créé par Firmin · © 2026 Pal. Tous droits réservés.</p>
+  </div>
 </footer>
+
+<!-- BARRE DE TÉLÉCHARGEMENT TOUJOURS VISIBLE -->
+
+<div class="download-bar">
+  <div class="download-inner">
+    <div class="download-info">
+      <strong>Pal pour Android</strong>
+      <span>Version 1.0 · APK</span>
+    </div>
+
+    <a class="button" href="https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk">
+      ↓ Télécharger
+    </a>
+  </div>
+</div>
+
 </body>
 </html>

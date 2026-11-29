@@ -33,4 +33,4 @@ Importer le dépôt dans Vercel. Le fichier `vercel.json` configure Vite et le d
 Les visuels générés et intégrés sont dans `public/images/` : `pal-community.webp` pour le hero, `pal-ai.webp` pour Pal AI, `pal-origin.webp` pour l'origine du projet et `pal-creator.webp` pour la carte de présentation. Ce sont des illustrations promotionnelles générées, pas des témoignages de clients.
 
 ## Téléchargement APK
-Les liens pointent vers `/api/download`. La fonction conservée récupère la release GitHub `v1.0/app-debug.apk` et renvoie le fichier sous le nom `Pal-Android-v1.0.apk`. Le fichier APK doit rester disponible à cette adresse GitHub Release.
+Les liens pointent vers `/api/download`. La fonction conservée récupère la release GitHub `v1.2026.0/app-debug.apk` et renvoie le fichier sous le nom `Pal-Android-1.2026.0.apk`. Le fichier APK doit rester disponible à cette adresse GitHub Release.

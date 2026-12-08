@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const url = 'https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.0/app-debug.apk';
+    const url = 'https://github.com/zenofirminx-pixel/Pal-apk/releases/download/v1.2026.0/app-debug.apk';
 
     const response = await fetch(url, {
       redirect: 'follow'
@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
     const size = response.headers.get('content-length');
 
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
-    res.setHeader('Content-Disposition', 'attachment; filename="Pal-Android-v1.0.apk"');
+    res.setHeader('Content-Disposition', 'attachment; filename="Pal-Android-v1.2026.0.apk"');
     res.setHeader('Cache-Control', 'no-store');
 
     if (size) {

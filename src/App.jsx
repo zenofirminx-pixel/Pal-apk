@@ -1,3 +1,4 @@
+import AssistantDePal from "./components/AssistantDePal.jsx";
 import React, { useMemo, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Menu, X, MessageCircle, Sparkles,
@@ -65,7 +66,7 @@ function Hero() {
           <a className="btn" href={DOWNLOAD}><ArrowDown size={18}/> Télécharger Pal pour Android</a>
           <a className="text-link" href="#platform">Explorer la plateforme <ArrowRight size={17}/></a>
         </div>
-        <div className="hero-meta"><span><Smartphone size={15}/> Android</span><i></i><span>Version 1.2026.0</span><i></i><span>Fichier APK</span></div>
+        <div className="hero-meta"><span><Smartphone size={15}/> Android</span><i></i><span>Version 1.0</span><i></i><span>Fichier APK</span></div>
       </div>
       <div className="hero-art hero-art-photo" aria-label="Illustration promotionnelle de la communauté Pal">
         <img src="/images/pal-community.webp" alt="Des amis découvrent Pal sur leurs smartphones" />
@@ -157,7 +158,7 @@ function Footer() {
 }
 
 function App() {
-  return <><Header/><main><Hero/><Platform/><Features/><Docs/><Protocol/><About/><FAQ/><section className="final-cta"><div className="wrap cta-inner"><div><div className="eyebrow">VOTRE PROCHAIN ESPACE SOCIAL</div><h2>Prêt à entrer dans<br/><span>l'univers Pal ?</span></h2><p>Découvrez Pal sur Android et commencez votre expérience.</p></div><a className="btn btn-large" href={DOWNLOAD}><ArrowDown size={19}/> Télécharger Pal <ArrowUpRight size={18}/></a></div></section></main><Footer/><div className="sticky-download"><div><b>Pal pour Android</b><small>Version 1.2026.0 · APK</small></div><a className="btn btn-small" href={DOWNLOAD}><ArrowDown size={16}/> Télécharger</a></div></>;
+  return <><Header/><main><Hero/><Platform/><Features/><Docs/><Protocol/><About/><FAQ/><section className="final-cta"><div className="wrap cta-inner"><div><div className="eyebrow">VOTRE PROCHAIN ESPACE SOCIAL</div><h2>Prêt à entrer dans<br/><span>l'univers Pal ?</span></h2><p>Découvrez Pal sur Android et commencez votre expérience.</p></div><a className="btn btn-large" href={DOWNLOAD}><ArrowDown size={19}/> Télécharger Pal <ArrowUpRight size={18}/></a></div></section></main><Footer/><div className="sticky-download"><div><b>Pal pour Android</b><small>Version 1.0 · APK</small></div><a className="btn btn-small" href={DOWNLOAD}><ArrowDown size={16}/> Télécharger</a></div><AssistantDePal/></>;
 }
 
 export default App;
